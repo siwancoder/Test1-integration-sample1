@@ -1,0 +1,143 @@
+openapi: 3.0.0
+info:
+  title: CRUD Service API
+  description: Simple CRUD Service that returns user information
+  license:
+    name: © 2026 Your Company
+  version: 1.0.0
+  x-api-id: 'CRUD001'
+  x-sensitivity: 'Public'
+  x-api-group: 'UserService'
+  x-audience: 'Public'
+  x-category: demo
+  x-sort: 1
+  x-summary: Returns user name information
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+  - url: https://yourdomain.com/api
+    description: Production server
+
+paths:
+  /crud/getname:
+    get:
+      summary: Get user name
+      description: Returns the name of the user (Anurag)
+      operationId: getUserName
+      tags:
+        - User Controller
+      parameters:
+        - name: Accept-Language
+          in: header
+          description: Language preference for response
+          required: false
+          schema:
+            type: string
+            example: "en-US"
+          example: "en-US"
+        - name: x-request-id
+          in: header
+          description: Unique request identifier for tracing
+          required: false
+          schema:
+            type: string
+            format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        '200':
+          description: Successful response - Returns the user name
+          headers:
+            x-response-id:
+              description: Unique response identifier
+              schema:
+                type: string
+              example: "resp-12345-67890"
+            Content-Type:
+              description: Response content type
+              schema:
+                type: string
+              example: "text/plain"
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "My name is Anurag"
+              example: "My name is Anurag"
+        '400':
+          description: Bad request - Invalid parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  timestamp:
+                    type: string
+                    example: "2026-05-29T10:00:00"
+                  status:
+                    type: integer
+                    example: 400
+                  error:
+                    type: string
+                    example: "Bad Request"
+                  message:
+                    type: string
+                    example: "Invalid request parameter"
+                  path:
+                    type: string
+                    example: "/crud/getname"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  timestamp:
+                    type: string
+                    example: "2026-05-29T10:00:00"
+                  status:
+                    type: integer
+                    example: 500
+                  error:
+                    type: string
+                    example: "Internal Server Error"
+                  message:
+                    type: string
+                    example: "An unexpected error occurred"
+                  path:
+                    type: string
+                    example: "/crud/getname"
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          description: Timestamp when error occurred
+          example: "2026-05-29T10:00:00"
+        status:
+          type: integer
+          description: HTTP status code
+          example: 400
+        error:
+          type: string
+          description: Error type
+          example: "Bad Request"
+        message:
+          type: string
+          description: Detailed error message
+          example: "Invalid input"
+        path:
+          type: string
+          description: Request path that caused error
+          example: "/crud/getname"
+    UserResponse:
+      type: string
+      description: User name response
+      example: "My name is Anurag"
+
+tags:
+  - name: User Controller
+    description: Operations related to user information
